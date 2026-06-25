@@ -1,0 +1,149 @@
+﻿@model StreamContentManager.Models.ViewModels.ContentItemViewModel
+
+<div class="container mt-4" style="max-width: 700px;">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Add New Catalog Item</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="SelectedType" class="form-label fw-bold">Media Type</label>
+                    <select asp-for="SelectedType" id="mediaTypeSelector" class="form-select border-primary border-2">
+                        <option value="">-- Choose Type --</option>
+                        <option value="Movie">Movie</option>
+                        <option value="Series">Series</option>
+                        <option value="AudioBook">Audiobook</option>
+                        <option value="MusicAlbum">Music Album</option>
+                    </select>
+                    <span asp-validation-for="SelectedType" class="text-danger small"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Title" class="form-label">Title</label>
+                        <input asp-for="Title" class="form-control" />
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" rows="2" class="form-control"></textarea>
+                        <span asp-validation-for="Description" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Genre" class="form-label">Genre</label>
+                        <input asp-for="Genre" class="form-control" placeholder="e.g. Action" />
+                        <span asp-validation-for="Genre" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="AgeRating" class="form-label">Age Rating</label>
+                        <input asp-for="AgeRating" class="form-control" placeholder="e.g. PG-13" />
+                        <span asp-validation-for="AgeRating" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="ReleaseDate" class="form-label">Release Date</label>
+                        <input asp-for="ReleaseDate" type="date" class="form-control" />
+                        <span asp-validation-for="ReleaseDate" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div id="fields-Movie" class="specific-fields-group p-3 bg-light rounded border mb-3" style="display:none;">
+                    <h6 class="text-primary border-bottom pb-1 mb-3">Movie Specifications</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Director</label>
+                            <input asp-for="Movie_Director" class="form-control" />
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Duration (Minutes)</label>
+                            <input asp-for="Movie_DurationMinutes" class="form-control" type="number" value="0" />
+                            <span asp-validation-for="Movie_DurationMinutes" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="fields-Series" class="specific-fields-group p-3 bg-light rounded border mb-3" style="display:none;">
+                    <h6 class="text-primary border-bottom pb-1 mb-3">Series Specifications</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Total Seasons</label>
+                            <input asp-for="Series_SeasonsCount" class="form-control" type="number" value="0" />
+                            <span asp-validation-for="Series_SeasonsCount" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-2">
+                            <label class="form-label">Total Episodes</label>
+                            <input asp-for="Series_EpisodesCount" class="form-control" type="number" value="0" />
+                            <span asp-validation-for="Series_EpisodesCount" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="fields-Audiobook" class="specific-fields-group p-3 bg-light rounded border mb-3" style="display:none;">
+                    <h6 class="text-primary border-bottom pb-1 mb-3">Audiobook Specifications</h6>
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Author</label>
+                            <input asp-for="Audiobook_Author" class="form-control" />
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Narrator</label>
+                            <input asp-for="Audiobook_Narrator" class="form-control" />
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Length (Minutes)</label>
+                            <input asp-for="Audiobook_DurationMinutes" class="form-control" type="number" value="0" />
+                            <span asp-validation-for="Audiobook_DurationMinutes" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="fields-MusicAlbum" class="specific-fields-group p-3 bg-light rounded border mb-3" style="display:none;">
+                    <h6 class="text-primary border-bottom pb-1 mb-3">Music Album Specifications</h6>
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Artist / Band</label>
+                            <input asp-for="Music_Artist" class="form-control" />
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Track Count</label>
+                            <input asp-for="Music_TrackCount" class="form-control" type="number" value="0" />
+                            <span asp-validation-for="Music_TrackCount" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Record Label</label>
+                            <input asp-for="Music_RecordLabel" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between pt-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Back to Catalogue</a>
+                    <button type="submit" class="btn btn-primary px-5">Save Media Item</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById("mediaTypeSelector").addEventListener("change", function () {
+            // Instantly hide all property blocks
+            document.querySelectorAll(".specific-fields-group").forEach(div => div.style.display = "none");
+            
+            // Show only the container block matching the targeted type selection string
+            let targetType = this.value;
+            if (targetType) {
+                let dynamicBlock = document.getElementById("fields-" + targetType);
+                if (dynamicBlock) {
+                    dynamicBlock.style.display = "block";
+                }
+            }
+        });
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
